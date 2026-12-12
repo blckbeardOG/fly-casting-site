@@ -1,6 +1,12 @@
-# Piedmont Fly Casting
+# Castaway's Coaching
 
 Static fly-casting coaching site, published with GitHub Pages.
+
+## Site structure
+
+- `index.html` is the homepage, with a rotating featured casting video, coach profiles, lesson options, and group casting details.
+- `library.html` contains the searchable, filterable resource catalog, with videos shown before articles and guides.
+- `styles.css` provides the shared visual styles for both pages.
 
 ## Deploy
 
@@ -21,7 +27,7 @@ When you choose the subdomain (for example, `casting.yourdomain.com`), configure
 2. Add a file named `CNAME` at the site root containing only the full subdomain, such as `casting.yourdomain.com`.
 3. In **Settings → Pages → Custom domain**, enter the same subdomain and save. Enable **Enforce HTTPS** after DNS verification completes.
 
-The workflow stages the site files from the repository root and includes the `CNAME` file when present. When you later move to a new domain, update the DNS record, the `CNAME` file, and the Pages custom-domain setting to match.
+The workflow stages both HTML pages, the shared stylesheet, and lesson data, and includes the `CNAME` file when present. When you later move to a new domain, update the DNS record, the `CNAME` file, and the Pages custom-domain setting to match.
 
 ## Local preview
 
