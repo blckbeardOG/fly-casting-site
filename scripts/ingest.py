@@ -93,6 +93,14 @@ def main():
         config = json.load(f)
 
     lessons = list(config.get("custom_items", []))
+    with open("data/curious_fly_caster.json", "r", encoding="utf-8") as f:
+        catalog = json.load(f)
+
+    for item in catalog["items"]:
+        item["source"] = catalog["source"]
+        item["credit_url"] = catalog["credit_url"]
+        lessons.append(item)
+
     existing_pdfs = {item.get("pdf_url") for item in lessons if item.get("pdf_url")}
 
     lessons.extend(parse_local_pdfs("assets/pdfs", existing_pdfs))

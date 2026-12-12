@@ -4,7 +4,7 @@ Static fly-casting coaching site, published with GitHub Pages.
 
 ## Deploy
 
-The `Deploy site to GitHub Pages` workflow builds the site and publishes it whenever changes are pushed to `main`. It generates `lessons.json` from `data/sources.json` and any PDFs in `assets/pdfs/` before deployment.
+The `Deploy site to GitHub Pages` workflow builds the site and publishes it whenever changes are pushed to `main`. It generates `lessons.json` from `data/sources.json`, the curated resource catalog in `data/curious_fly_caster.json`, and any PDFs in `assets/pdfs/` before deployment. External-resource cards link to their original pages and credit The Curious Fly Caster.
 
 To enable the first deployment:
 

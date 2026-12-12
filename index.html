@@ -48,8 +48,8 @@
   <section id="library" class="max-w-6xl mx-auto px-4 py-16">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4">
       <div>
-        <h2 class="text-3xl font-bold text-stone-900">Casting Video &amp; Drill Library</h2>
-        <p class="text-stone-600 mt-1">Search across curated video breakdowns, fault fixes, and downloadable PDF guides.</p>
+        <h2 class="text-3xl font-bold text-stone-900">Casting Video, Article &amp; Drill Library</h2>
+        <p class="text-stone-600 mt-1">Search curated videos, technique articles, practice guides, and downloadable PDFs.</p>
       </div>
       <!-- Search Bar -->
       <div class="w-full lg:w-80">
@@ -67,10 +67,6 @@
     <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
       <div class="flex flex-wrap gap-2" id="filter-bar">
         <button data-filter="All" class="filter-btn bg-emerald-900 text-white px-4 py-1.5 rounded-full text-sm font-medium">All</button>
-        <button data-filter="Beginner" class="filter-btn bg-stone-200 text-stone-800 hover:bg-stone-300 px-4 py-1.5 rounded-full text-sm font-medium">Beginner</button>
-        <button data-filter="Troubleshooting" class="filter-btn bg-stone-200 text-stone-800 hover:bg-stone-300 px-4 py-1.5 rounded-full text-sm font-medium">Troubleshooting</button>
-        <button data-filter="Distance & Wind" class="filter-btn bg-stone-200 text-stone-800 hover:bg-stone-300 px-4 py-1.5 rounded-full text-sm font-medium">Distance &amp; Wind</button>
-        <button data-filter="Spey" class="filter-btn bg-stone-200 text-stone-800 hover:bg-stone-300 px-4 py-1.5 rounded-full text-sm font-medium">Spey</button>
       </div>
       <p id="result-count" class="text-xs font-medium text-stone-500"></p>
     </div>
@@ -123,11 +119,27 @@
       try {
         const res = await fetch('./lessons.json');
         allLessons = await res.json();
+        renderFilters();
         renderLessons();
       } catch (err) {
         document.getElementById('lesson-grid').innerHTML =
           '<p class="text-stone-500 col-span-full">Run scripts/ingest.py or push to GitHub to populate lessons.json.</p>';
       }
+    }
+
+    function renderFilters() {
+      const categories = [...new Set(allLessons.map(item => item.category).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b));
+      const filters = ['All', ...categories];
+      const filterBar = document.getElementById('filter-bar');
+
+      filterBar.innerHTML = filters.map(category => {
+        const active = category === currentCategory;
+        const classes = active
+          ? 'bg-emerald-900 text-white'
+          : 'bg-stone-200 text-stone-800 hover:bg-stone-300';
+        return `<button data-filter="${category}" class="filter-btn ${classes} px-4 py-1.5 rounded-full text-sm font-medium">${category}</button>`;
+      }).join('');
     }
 
     function renderLessons() {
@@ -154,7 +166,7 @@
       countEl.textContent = `Showing ${filtered.length} of ${allLessons.length} resources`;
 
       if (filtered.length === 0) {
-        grid.innerHTML = '<p class="text-stone-500 col-span-full py-8 text-center">No matching videos or PDF guides found. Try clearing your search filter.</p>';
+        grid.innerHTML = '<p class="text-stone-500 col-span-full py-8 text-center">No matching casting resources found. Try clearing your search filter.</p>';
         return;
       }
 
@@ -163,6 +175,11 @@
           ? `<div class="aspect-video bg-black">
                <iframe class="w-full h-full" src="https://www.youtube.com/embed/${lesson.youtube_id}"
                  title="${lesson.title}" frameborder="0" allowfullscreen loading="lazy"></iframe>
+             </div>`
+          : lesson.resource_url
+          ? `<div class="aspect-video bg-emerald-950 text-emerald-100 flex flex-col items-center justify-center p-6 text-center border-b border-emerald-900">
+               <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">${lesson.resource_type === 'topic' ? 'External Topic Guide' : 'External Article'}</span>
+               <p class="font-bold text-lg line-clamp-2">${lesson.title}</p>
              </div>`
           : `<div class="aspect-video bg-emerald-950 text-emerald-100 flex flex-col items-center justify-center p-6 text-center border-b border-emerald-900">
                <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">Downloadable PDF Guide</span>
@@ -181,8 +198,14 @@
                 <p class="text-stone-600 text-sm mb-3">${lesson.coach_notes}</p>
               </div>
               <div class="pt-3 border-t border-stone-100 text-xs text-stone-500 flex justify-between items-center">
-                <span>Source: ${lesson.source}</span>
-                ${lesson.pdf_url ? `<a href="${lesson.pdf_url}" class="text-amber-700 font-semibold hover:underline" target="_blank">Download PDF &rarr;</a>` : ''}
+                <span>Source: ${lesson.credit_url
+                  ? `<a href="${lesson.credit_url}" class="hover:underline" target="_blank" rel="noopener noreferrer">${lesson.source}</a>`
+                  : lesson.source}</span>
+                ${lesson.resource_url
+                  ? `<a href="${lesson.resource_url}" class="text-amber-700 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">Read original &rarr;</a>`
+                  : lesson.pdf_url
+                  ? `<a href="${lesson.pdf_url}" class="text-amber-700 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">Download PDF &rarr;</a>`
+                  : ''}
               </div>
             </div>
           </article>
@@ -190,17 +213,17 @@
       }).join('');
     }
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-emerald-900', 'text-white');
-          b.classList.add('bg-stone-200', 'text-stone-800');
-        });
-        e.target.classList.remove('bg-stone-200', 'text-stone-800');
-        e.target.classList.add('bg-emerald-900', 'text-white');
-        currentCategory = e.target.dataset.filter;
-        renderLessons();
+    document.getElementById('filter-bar').addEventListener('click', (e) => {
+      const button = e.target.closest('.filter-btn');
+      if (!button) return;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-emerald-900', 'text-white');
+        b.classList.add('bg-stone-200', 'text-stone-800');
       });
+      button.classList.remove('bg-stone-200', 'text-stone-800');
+      button.classList.add('bg-emerald-900', 'text-white');
+      currentCategory = button.dataset.filter;
+      renderLessons();
     });
 
     document.getElementById('search-input').addEventListener('input', (e) => {
