@@ -3,110 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Piedmont Fly Casting | Instruction, Loop Mechanics & Video Library</title>
+  <title>Castaway's Coaching | Fly Casting Instruction, Loop Mechanics & Video Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ink: #292622;
+      --charcoal: #49443d;
+      --charcoal-deep: #302d29;
+      --stone: #756d62;
+      --cream: #f4f1ea;
+      --paper: #fffdf8;
+      --line: #ded8ce;
+      --copper: #bd6c35;
+      --gold: #d8ad67;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .site-header {
+      background: var(--paper);
+      border-bottom: 1px solid rgba(73, 68, 61, 0.12);
+      color: var(--ink);
+    }
+
+    .brand-lockup {
+      color: var(--charcoal);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+
+    .brand-lockup span {
+      display: block;
+    }
+
+    .brand-lockup small {
+      display: block;
+      margin-top: 0.35rem;
+      color: var(--stone);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      color: #625b52;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: color 160ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--copper);
+    }
+
+    .button-primary,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border-radius: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.85rem 1.2rem;
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+
+    .button-primary {
+      background: var(--copper);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: #a95d2d;
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: white;
+    }
+
+    .button-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 70% 8%, rgba(171, 145, 111, 0.28), transparent 35%),
+        linear-gradient(118deg, var(--charcoal-deep), var(--charcoal) 58%, #62574a);
+      color: white;
+    }
+
+    .hero-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.95fr);
+      align-items: center;
+      gap: 2rem;
+      max-width: 78rem;
+      min-height: 33rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 42rem;
+    }
+
+    .eyebrow {
+      color: var(--copper);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 1.2rem 0 1.1rem;
+      color: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 4.4vw, 3.85rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.02;
+    }
+
+    .hero-copy > p {
+      max-width: 34rem;
+      color: #e9e3da;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.8rem;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 24rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 48% 48% 0.8rem 0.8rem;
+      background:
+        radial-gradient(ellipse at 50% 24%, rgba(226, 200, 157, 0.48), transparent 38%),
+        linear-gradient(180deg, #c8b99f 0%, #8e7e67 47%, #5b5146 48%, #39342f 100%);
+      box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-art svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-art-caption {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      padding: 0.95rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 0.45rem;
+      background: rgba(48, 45, 41, 0.82);
+      color: #e7e0d7;
+      font-size: 0.78rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-art-caption strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+    }
+
+    .library-section {
+      background: var(--cream);
+    }
+
+    .section-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+    }
+
+    .filter-btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: #e9e4dc;
+      color: #625b52;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.58rem 0.95rem;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #c8b9a7;
+    }
+
+    .filter-btn.is-active {
+      background: var(--charcoal);
+      color: white;
+    }
+
+    .resource-card {
+      overflow: hidden;
+      border: 1px solid rgba(41, 38, 34, 0.12);
+      border-radius: 0.65rem;
+      background: var(--paper);
+      box-shadow: 0 0.25rem 0.9rem rgba(41, 38, 34, 0.045);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .resource-card:hover {
+      box-shadow: 0 0.9rem 2rem rgba(41, 38, 34, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .resource-art,
+    .resource-video {
+      position: relative;
+      height: 10.5rem;
+      overflow: hidden;
+    }
+
+    .resource-art {
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem 1.15rem;
+      background:
+        radial-gradient(ellipse at 80% 10%, rgba(216, 173, 103, 0.32), transparent 34%),
+        linear-gradient(135deg, #77634d, #403a33 75%);
+      color: white;
+    }
+
+    .resource-art::before,
+    .resource-art::after {
+      position: absolute;
+      right: -2rem;
+      bottom: 0.8rem;
+      width: 72%;
+      height: 4.5rem;
+      border: 1px solid rgba(239, 229, 212, 0.32);
+      border-right: 0;
+      border-bottom: 0;
+      border-radius: 50%;
+      content: "";
+      transform: rotate(-12deg);
+    }
+
+    .resource-art::after {
+      right: 2rem;
+      bottom: -1.7rem;
+      width: 88%;
+      border-color: rgba(241, 189, 89, 0.7);
+      transform: rotate(7deg);
+    }
+
+    .resource-art span {
+      position: relative;
+      z-index: 1;
+      color: #f0d7ae;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .resource-video iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    .resource-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.2rem;
+    }
+
+    .resource-category {
+      align-self: flex-start;
+      border-radius: 999px;
+      background: #eee8df;
+      color: var(--charcoal);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0.32rem 0.6rem;
+    }
+
+    .resource-title {
+      margin: 0.7rem 0 0.45rem;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .resource-notes {
+      flex: 1;
+      color: #615b53;
+      font-size: 0.87rem;
+      line-height: 1.6;
+    }
+
+    .resource-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-top: 1.1rem;
+      border-top: 1px solid #e8e2d9;
+      padding-top: 0.8rem;
+      color: #71695f;
+      font-size: 0.69rem;
+    }
+
+    .resource-footer a {
+      color: #99572e;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .resource-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .coaching-section {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+    }
+
+    .coaching-card {
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      background: white;
+      padding: 1.6rem;
+    }
+
+    .coaching-card-featured {
+      border: 2px solid var(--copper);
+      box-shadow: 0 0.5rem 1.5rem rgba(172, 92, 33, 0.1);
+    }
+
+    .site-footer {
+      background: var(--charcoal-deep);
+      color: #ded8cf;
+    }
+
+    @media (max-width: 767px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3.8rem 1.25rem;
+      }
+
+      .hero-art {
+        min-height: 18rem;
+        border-radius: 45% 45% 0.7rem 0.7rem;
+      }
+
+      .resource-art,
+      .resource-video {
+        height: 9.5rem;
+      }
+    }
+  </style>
 </head>
-<body class="bg-stone-50 text-stone-900 font-sans antialiased">
+<body class="antialiased">
 
   <!-- Navigation -->
-  <header class="bg-emerald-950 text-stone-100 sticky top-0 z-50 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <a href="#" class="text-xl font-bold tracking-tight">Piedmont Fly Casting</a>
-      <nav class="hidden md:flex space-x-6 text-sm font-medium">
-        <a href="#instruction" class="hover:text-amber-400">Instruction</a>
-        <a href="#library" class="hover:text-amber-400">Casting Library</a>
-        <a href="#instruction" class="hover:text-amber-400">Coaching</a>
+  <header class="site-header sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 py-3.5 flex justify-between items-center">
+      <a href="#" class="brand-lockup" aria-label="Castaway's Coaching home">
+        <span>Castaway's Coaching</span>
+        <small>Fly Casting</small>
+      </a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#library" class="nav-link">The Library</a>
+        <a href="#instruction" class="nav-link">Coaching</a>
+        <a href="#approach" class="nav-link">Our Approach</a>
       </nav>
-      <a href="#instruction" class="bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold px-4 py-2 rounded">
-        Book a Lesson
+      <a href="#instruction" class="button-primary !py-2.5 !px-4 !text-xs">
+        Book a lesson <span aria-hidden="true">&rarr;</span>
       </a>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="bg-emerald-900 text-white py-20 px-4">
-    <div class="max-w-4xl mx-auto text-center">
-      <span class="uppercase tracking-widest text-xs font-semibold text-amber-400">Single-Hand &bull; Trout Spey &bull; Stroke Analysis</span>
-      <h1 class="text-4xl md:text-5xl font-extrabold mt-3 mb-5 leading-tight">
-        Tighter Loops. Effortless Distance. Better Presentations.
-      </h1>
-      <p class="text-lg text-emerald-100 mb-8 max-w-2xl mx-auto">
-        Master the mechanics of fly casting through structured 1-on-1 instruction, slow-motion stroke breakdowns, and open-access field drills.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="#library" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-6 py-3 rounded shadow">
-          Explore Video &amp; PDF Library
-        </a>
-        <a href="#instruction" class="bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white font-semibold px-6 py-3 rounded">
-          View Coaching Packages
-        </a>
+  <section class="hero" id="approach">
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <span class="eyebrow">Single-hand &bull; Trout Spey &bull; Stroke analysis</span>
+        <h1>Tighter Loops.<br>Effortless Distance.<br>Better Presentations.</h1>
+        <p>Master fly-casting mechanics through thoughtful 1-on-1 instruction, slow-motion stroke breakdowns, and open-access field drills.</p>
+        <div class="hero-actions">
+          <a href="#library" class="button-primary">Explore the library <span aria-hidden="true">&rarr;</span></a>
+          <a href="#instruction" class="button-secondary">Find your next step</a>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of a fly line arcing over a river">
+        <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 267C87 237 147 253 226 222S421 179 600 215V460H0Z" fill="#81745e" opacity=".8"/>
+          <path d="M0 321C130 284 219 315 326 281S490 263 600 291V460H0Z" fill="#4a433a"/>
+          <path d="M-15 343C113 315 201 351 319 319S492 293 621 326" fill="none" stroke="#b7ad9c" stroke-width="2" opacity=".58"/>
+          <path d="M-20 369C105 340 226 378 341 344S506 327 625 354" fill="none" stroke="#b7ad9c" stroke-width="2" opacity=".4"/>
+          <path d="M54 281C134 257 145 185 217 151C292 116 345 143 380 205C411 259 447 258 484 211C514 173 533 116 578 90" fill="none" stroke="#d8ad67" stroke-width="4" stroke-linecap="round"/>
+          <path d="M65 281C133 270 166 248 203 226" fill="none" stroke="#f3e7d2" stroke-width="2" opacity=".9"/>
+          <circle cx="380" cy="205" r="6" fill="#fffefa"/>
+          <circle cx="380" cy="205" r="13" fill="none" stroke="#fffefa" opacity=".45"/>
+        </svg>
+        <div class="hero-art-caption">
+          <strong>More feel. Less force.</strong>
+          A better cast starts with a movement you can understand and repeat.
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Filterable & Searchable Casting Library -->
-  <section id="library" class="max-w-6xl mx-auto px-4 py-16">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4">
+  <section id="library" class="library-section px-4 py-16 md:py-20">
+    <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5">
       <div>
-        <h2 class="text-3xl font-bold text-stone-900">Casting Video, Article &amp; Drill Library</h2>
-        <p class="text-stone-600 mt-1">Search curated videos, technique articles, practice guides, and downloadable PDFs.</p>
+        <p class="eyebrow mb-2">The casting library</p>
+        <h2 class="section-heading text-3xl md:text-4xl text-stone-900">Cast better, one lesson at a time.</h2>
+        <p class="text-stone-600 mt-2 max-w-2xl">Browse practical casting videos, technique articles, field guides, and coaching insights from trusted sources.</p>
       </div>
-      <!-- Search Bar -->
-      <div class="w-full lg:w-80">
+      <div class="w-full lg:w-96">
         <label for="search-input" class="sr-only">Search lessons and PDFs</label>
         <input
           type="search"
           id="search-input"
-          placeholder="Search drills, tailing loops, Spey..."
-          class="w-full px-4 py-2 rounded-lg border border-stone-300 bg-white text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+          placeholder="Try “back cast”, “practice”, or “Spey”"
+          class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 placeholder-stone-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
         />
       </div>
     </div>
 
-    <!-- Filter Buttons & Count -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-      <div class="flex flex-wrap gap-2" id="filter-bar">
-        <button data-filter="All" class="filter-btn bg-emerald-900 text-white px-4 py-1.5 rounded-full text-sm font-medium">All</button>
+    <div class="flex flex-col gap-4 mb-8">
+      <div class="flex flex-wrap gap-2" id="filter-bar" aria-label="Filter by topic">
+        <button data-filter="All" class="filter-btn is-active">All</button>
       </div>
-      <p id="result-count" class="text-xs font-medium text-stone-500"></p>
+      <p id="result-count" class="text-xs font-semibold uppercase tracking-wider text-stone-500"></p>
     </div>
 
-    <!-- Dynamic Grid -->
-    <div id="lesson-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div id="lesson-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
       <!-- Populated automatically from lessons.json -->
+    </div>
     </div>
   </section>
 
   <!-- Marketing / Instruction Packages -->
-  <section id="instruction" class="bg-stone-100 border-t border-stone-200 py-16 px-4">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl font-bold text-center mb-10">Coaching &amp; Stroke Analysis</h2>
+  <section id="instruction" class="coaching-section py-16 px-4 md:py-20">
+    <div class="max-w-7xl mx-auto">
+      <div class="mx-auto mb-10 max-w-2xl text-center">
+        <p class="eyebrow mb-2">One-to-one instruction</p>
+        <h2 class="section-heading text-3xl md:text-4xl">Make your next cast your best.</h2>
+        <p class="mt-3 text-stone-600">Choose a hands-on session, remote feedback, or a focused clinic to work on the skills that matter to you.</p>
+      </div>
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200">
-          <h3 class="text-xl font-bold mb-2">1-on-1 On-Water / Grass Session</h3>
+        <div class="coaching-card">
+          <h3 class="section-heading text-xl mb-2">1-on-1 On-Water / Grass Session</h3>
           <p class="text-stone-600 text-sm mb-4">90-minute private session diagnosing stroke path, timing, grip, and loop control tailored to your rod setup.</p>
           <p class="font-bold text-emerald-900 mb-4">$120 / Session</p>
-          <a href="mailto:coach@example.com?subject=Private%20Casting%20Lesson" class="block text-center bg-emerald-900 text-white py-2 rounded font-medium hover:bg-emerald-800">Schedule Session</a>
+          <a href="mailto:coach@example.com?subject=Private%20Casting%20Lesson" class="button-primary w-full">Schedule session <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="bg-white p-6 rounded-lg shadow-sm border-2 border-amber-600">
-          <span class="text-xs font-bold uppercase text-amber-600">Most Popular</span>
-          <h3 class="text-xl font-bold mb-2">Remote Video Stroke Analysis</h3>
+        <div class="coaching-card coaching-card-featured">
+          <span class="eyebrow">Most popular</span>
+          <h3 class="section-heading text-xl mt-2 mb-2">Remote Video Stroke Analysis</h3>
           <p class="text-stone-600 text-sm mb-4">Send two 30-second smartphone clips (side &amp; rear angles). Receive a frame-by-frame telestrator breakdown and custom drill plan.</p>
           <p class="font-bold text-emerald-900 mb-4">$45 / Analysis</p>
-          <a href="mailto:coach@example.com?subject=Video%20Stroke%20Analysis" class="block text-center bg-amber-600 text-white py-2 rounded font-medium hover:bg-amber-500">Submit Your Video</a>
+          <a href="mailto:coach@example.com?subject=Video%20Stroke%20Analysis" class="button-primary w-full">Submit your video <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200">
-          <h3 class="text-xl font-bold mb-2">Trout Spey &amp; Two-Handed Clinic</h3>
+        <div class="coaching-card">
+          <h3 class="section-heading text-xl mb-2">Trout Spey &amp; Two-Handed Clinic</h3>
           <p class="text-stone-600 text-sm mb-4">Master anchor placement, D-loop formation, Snap-T, and Double Spey casts for swinging streamers and soft hackles.</p>
           <p class="font-bold text-emerald-900 mb-4">$150 / Half-Day</p>
-          <a href="mailto:coach@example.com?subject=Trout%20Spey%20Clinic" class="block text-center bg-emerald-900 text-white py-2 rounded font-medium hover:bg-emerald-800">Join Next Clinic</a>
+          <a href="mailto:coach@example.com?subject=Trout%20Spey%20Clinic" class="button-primary w-full">Join the next clinic <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="bg-emerald-950 text-stone-400 text-sm py-8 px-4 text-center">
-    <p>&copy; 2026 Piedmont Fly Casting. Educational videos embedded via official YouTube creator channels.</p>
+  <footer class="site-footer text-sm py-8 px-4 text-center">
+    <p class="font-semibold text-white">&copy; 2026 Castaway's Coaching</p>
+    <p class="mt-2">Educational videos embedded via official YouTube creator channels. External articles retain their original source credit.</p>
   </footer>
 
   <!-- Client-Side Loader, Category Filter & Live Search -->
@@ -134,11 +544,8 @@
       const filterBar = document.getElementById('filter-bar');
 
       filterBar.innerHTML = filters.map(category => {
-        const active = category === currentCategory;
-        const classes = active
-          ? 'bg-emerald-900 text-white'
-          : 'bg-stone-200 text-stone-800 hover:bg-stone-300';
-        return `<button data-filter="${category}" class="filter-btn ${classes} px-4 py-1.5 rounded-full text-sm font-medium">${category}</button>`;
+        const activeClass = category === currentCategory ? 'is-active' : '';
+        return `<button data-filter="${category}" class="filter-btn ${activeClass}">${category}</button>`;
       }).join('');
     }
 
@@ -172,32 +579,22 @@
 
       grid.innerHTML = filtered.map(lesson => {
         const mediaBlock = lesson.youtube_id
-          ? `<div class="aspect-video bg-black">
-               <iframe class="w-full h-full" src="https://www.youtube.com/embed/${lesson.youtube_id}"
+          ? `<div class="resource-video bg-black">
+               <iframe src="https://www.youtube.com/embed/${lesson.youtube_id}"
                  title="${lesson.title}" frameborder="0" allowfullscreen loading="lazy"></iframe>
              </div>`
           : lesson.resource_url
-          ? `<div class="aspect-video bg-emerald-950 text-emerald-100 flex flex-col items-center justify-center p-6 text-center border-b border-emerald-900">
-               <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">${lesson.resource_type === 'topic' ? 'External Topic Guide' : 'External Article'}</span>
-               <p class="font-bold text-lg line-clamp-2">${lesson.title}</p>
-             </div>`
-          : `<div class="aspect-video bg-emerald-950 text-emerald-100 flex flex-col items-center justify-center p-6 text-center border-b border-emerald-900">
-               <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">Downloadable PDF Guide</span>
-               <p class="font-bold text-lg line-clamp-2">${lesson.title}</p>
-             </div>`;
+          ? `<div class="resource-art"><span>${lesson.resource_type === 'topic' ? 'Topic guide' : 'Field notes'}</span></div>`
+          : `<div class="resource-art"><span>Downloadable field guide</span></div>`;
 
         return `
-          <article class="bg-white rounded-lg shadow-sm border border-stone-200 overflow-hidden flex flex-col">
+          <article class="resource-card flex flex-col">
             ${mediaBlock}
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-semibold px-2.5 py-0.5 rounded mb-2">
-                  ${lesson.category}
-                </span>
-                <h3 class="text-lg font-bold text-stone-900 mb-2">${lesson.title}</h3>
-                <p class="text-stone-600 text-sm mb-3">${lesson.coach_notes}</p>
-              </div>
-              <div class="pt-3 border-t border-stone-100 text-xs text-stone-500 flex justify-between items-center">
+            <div class="resource-content">
+              <span class="resource-category">${lesson.category}</span>
+              <h3 class="resource-title">${lesson.title}</h3>
+              <p class="resource-notes">${lesson.coach_notes}</p>
+              <div class="resource-footer">
                 <span>Source: ${lesson.credit_url
                   ? `<a href="${lesson.credit_url}" class="hover:underline" target="_blank" rel="noopener noreferrer">${lesson.source}</a>`
                   : lesson.source}</span>
@@ -217,11 +614,9 @@
       const button = e.target.closest('.filter-btn');
       if (!button) return;
       document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('bg-emerald-900', 'text-white');
-        b.classList.add('bg-stone-200', 'text-stone-800');
+        b.classList.remove('is-active');
       });
-      button.classList.remove('bg-stone-200', 'text-stone-800');
-      button.classList.add('bg-emerald-900', 'text-white');
+      button.classList.add('is-active');
       currentCategory = button.dataset.filter;
       renderLessons();
     });
