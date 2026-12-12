@@ -1,0 +1,26 @@
+{
+  "rss_feeds": [
+    {
+      "source": "Orvis Guide to Fly Fishing",
+      "category": "Beginner",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=PLcfzUK-MaCdC5vpUtfF5GucqAACYiNZL2",
+      "limit": 6
+    },
+    {
+      "source": "RIO Products",
+      "category": "Troubleshooting",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=PLHSfOu5ytbDOKEkZl8QiLSHWZJrno2oqw",
+      "limit": 6
+    }
+  ],
+  "custom_items": [
+    {
+      "title": "The Basic Overhead Cast (Grip, Stance & Tempo)",
+      "youtube_id": "e9c6_1P2x5o",
+      "category": "Beginner",
+      "source": "Custom Curriculum",
+      "coach_notes": "Keep your thumb aligned along the top of the cork grip, keep your wrist firm, and pause until the line fully straightens behind you.",
+      "pdf_url": ""
+    }
+  ]
+}
