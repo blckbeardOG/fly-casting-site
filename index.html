@@ -40,17 +40,9 @@
           <a href="#coaches" class="button-secondary">Meet your coaches</a>
         </div>
       </div>
-      <div class="hero-art" role="img" aria-label="Illustration of a fly line arcing over a river">
-        <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path d="M0 267C87 237 147 253 226 222S421 179 600 215V460H0Z" fill="#81745e" opacity=".8"/>
-          <path d="M0 321C130 284 219 315 326 281S490 263 600 291V460H0Z" fill="#4a433a"/>
-          <path d="M-15 343C113 315 201 351 319 319S492 293 621 326" fill="none" stroke="#b7ad9c" stroke-width="2" opacity=".58"/>
-          <path d="M-20 369C105 340 226 378 341 344S506 327 625 354" fill="none" stroke="#b7ad9c" stroke-width="2" opacity=".4"/>
-          <path d="M54 281C134 257 145 185 217 151C292 116 345 143 380 205C411 259 447 258 484 211C514 173 533 116 578 90" fill="none" stroke="#d8ad67" stroke-width="4" stroke-linecap="round"/>
-          <path d="M65 281C133 270 166 248 203 226" fill="none" stroke="#f3e7d2" stroke-width="2" opacity=".9"/>
-          <circle cx="380" cy="205" r="6" fill="#fffefa"/>
-          <circle cx="380" cy="205" r="13" fill="none" stroke="#fffefa" opacity=".45"/>
-        </svg>
+      <div class="hero-art" id="approach-carousel" role="region" aria-label="Fly-casting photos" aria-roledescription="carousel">
+        <img class="hero-art-image" id="approach-image" src="assets/approach/approach-01.jpg" alt="Fly-casting group practicing on a grassy field." fetchpriority="high" />
+        <button type="button" class="hero-art-pause" id="approach-toggle" aria-pressed="false">Pause</button>
         <div class="hero-art-caption">
           <strong>More feel. Less force.</strong>
           A better cast starts with a movement you can understand and repeat.
@@ -78,9 +70,9 @@
         <p class="eyebrow mb-2">Meet the coaches</p>
         <h2 id="coaches-heading" class="section-heading text-3xl md:text-4xl">Experience, focused on your cast.</h2>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid sm:grid-cols-3 gap-6">
         <article class="coach-card">
-          <div class="coach-photo-placeholder" role="img" aria-label="Photo placeholder for Michael Helms">Photo placeholder</div>
+          <img class="coach-photo" src="assets/coaches/michael-helms.jpg" alt="Michael Helms practicing fly casting" loading="lazy" decoding="async" />
           <div class="p-5">
             <p class="eyebrow mb-2">Lead Coach</p>
             <h3 class="section-heading text-xl mb-2">Michael Helms</h3>
@@ -92,7 +84,7 @@
           </div>
         </article>
         <article class="coach-card">
-          <div class="coach-photo-placeholder" role="img" aria-label="Photo placeholder for Brower Moffit">Photo placeholder</div>
+          <img class="coach-photo" src="assets/coaches/brower-moffit.jpg" alt="Brower Moffit holding a saltwater fish" loading="lazy" decoding="async" />
           <div class="p-5">
             <p class="eyebrow mb-2">Saltwater Coach</p>
             <h3 class="section-heading text-xl mb-2">Brower Moffit</h3>
@@ -104,12 +96,11 @@
           </div>
         </article>
         <article class="coach-card">
-          <div class="coach-photo-placeholder" role="img" aria-label="Photo placeholder for Bill Mitchell">Photo placeholder</div>
+          <img class="coach-photo" src="assets/coaches/bill-mitchell.jpg" alt="Bill Mitchell holding a trout" loading="lazy" decoding="async" />
           <div class="p-5">
-            <p class="eyebrow mb-2">Casting Coach &amp; FFI Skills Program Mentor</p>
+            <p class="eyebrow mb-2">Casting Coach</p>
             <h3 class="section-heading text-xl mb-2">Bill Mitchell</h3>
-            <p class="text-stone-600 text-sm">Focuses on the FFI Skills Program.</p>
-            <p class="mt-2 text-sm font-semibold text-stone-800">FFI CI Candidate</p>
+            <p class="text-stone-600 text-sm">Focuses on mentoring students through the FFI Skills Program.</p>
             <div class="coach-placeholder mt-4">
               <p>Email placeholder</p>
               <p class="mt-1">Social media link placeholders</p>
@@ -128,16 +119,26 @@
         <h2 class="section-heading text-3xl md:text-4xl">Make your next cast your best.</h2>
         <p class="mt-3 text-stone-600">Choose a hands-on session, remote feedback, or a focused clinic to work on the skills that matter to you.</p>
       </div>
-      <div class="grid md:grid-cols-3 gap-6">
+      <article id="group-casting" class="coaching-card coaching-card-featured mb-6 flex flex-col gap-5 md:flex-row md:items-center md:justify-between" aria-labelledby="group-casting-title">
+        <div>
+          <p class="eyebrow mb-2">Community casting</p>
+          <h3 id="group-casting-title" class="section-heading text-xl md:text-2xl mb-2">Free Monthly Group Casting</h3>
+          <p class="text-stone-600">Join a group casting session on the water or grass, once a month.</p>
+        </div>
+        <div class="flex flex-col gap-3 md:items-end">
+          <p class="font-bold text-stone-800">Monthly &bull; 10 a.m. to 2 p.m.</p>
+          <a href="mailto:coach@example.com?subject=Free%20Monthly%20Group%20Casting" class="button-primary">Ask about the next event <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <div class="coaching-options grid md:grid-cols-3 gap-6">
         <div class="coaching-card">
           <h3 class="section-heading text-xl mb-2">1-on-1 On-Water / Grass Session</h3>
           <p class="text-stone-600 text-sm mb-4">90-minute private session diagnosing stroke path, timing, grip, and loop control tailored to your rod setup.</p>
           <p class="font-bold text-stone-800 mb-4">$120 / Session</p>
           <a href="mailto:coach@example.com?subject=Private%20Casting%20Lesson" class="button-primary w-full">Schedule session <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="coaching-card coaching-card-featured">
-          <span class="eyebrow">Most popular</span>
-          <h3 class="section-heading text-xl mt-2 mb-2">Remote Video Stroke Analysis</h3>
+        <div class="coaching-card">
+          <h3 class="section-heading text-xl mb-2">Remote Video Stroke Analysis</h3>
           <p class="text-stone-600 text-sm mb-4">Send two 30-second smartphone clips (side &amp; rear angles). Receive a frame-by-frame telestrator breakdown and custom drill plan.</p>
           <p class="font-bold text-stone-800 mb-4">$45 / Analysis</p>
           <a href="mailto:coach@example.com?subject=Video%20Stroke%20Analysis" class="button-primary w-full">Submit your video <span aria-hidden="true">&rarr;</span></a>
@@ -152,28 +153,88 @@
     </div>
   </section>
 
-  <section id="group-casting" class="group-casting-section py-14 px-4" aria-labelledby="group-casting-title">
-    <div class="max-w-7xl mx-auto">
-      <div class="coaching-card flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p class="eyebrow mb-2">Community casting</p>
-          <h2 id="group-casting-title" class="section-heading text-2xl md:text-3xl mb-2">Free Monthly Group Casting</h2>
-          <p class="text-stone-600">Join a group casting session on the water or grass, once a month.</p>
-        </div>
-        <div class="flex flex-col gap-3 md:items-end">
-          <p class="font-bold text-stone-800">Monthly &bull; 10 a.m. to 2 p.m.</p>
-          <a href="mailto:coach@example.com?subject=Free%20Monthly%20Group%20Casting" class="button-primary">Ask about the next event <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer class="site-footer text-sm py-8 px-4 text-center">
     <p class="font-semibold text-white">&copy; 2026 Castaway's Coaching</p>
     <p class="mt-2">Educational videos embedded via official YouTube creator channels. External articles retain their original source credit.</p>
   </footer>
 
   <script>
+    function initializeApproachCarousel() {
+      const carousel = document.getElementById('approach-carousel');
+      const image = document.getElementById('approach-image');
+      const toggleButton = document.getElementById('approach-toggle');
+      const photos = [
+        { src: 'assets/approach/approach-01.jpg', alt: 'Fly-casting group practicing on a grassy field.', position: '50% 52%' },
+        { src: 'assets/approach/approach-02.jpg', alt: 'Fly-casting lesson beside a pond.', position: '50% 48%' },
+        { src: 'assets/approach/approach-03.jpg', alt: 'Coach demonstrating a cast beside a lake while a student watches.', position: '50% 46%' },
+        { src: 'assets/approach/approach-04.jpg', alt: 'Instructor demonstrating fly casting to a group on grass.', position: '50% 30%' },
+        { src: 'assets/approach/approach-05.jpg', alt: 'Group practicing fly casting together in a grassy field.', position: '50% 58%' }
+      ];
+
+      if (!carousel || !image || !toggleButton) return;
+
+      let currentIndex = 0;
+      let userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pointerInside = false;
+      let focusInside = false;
+      let isTransitioning = false;
+      image.style.objectPosition = photos[currentIndex].position;
+
+      function updateToggleButton() {
+        toggleButton.textContent = userPaused ? 'Play' : 'Pause';
+        toggleButton.setAttribute('aria-pressed', String(userPaused));
+        toggleButton.setAttribute('aria-label', userPaused ? 'Resume photo rotation' : 'Pause photo rotation');
+      }
+
+      function showPhoto(nextIndex) {
+        if (isTransitioning) return;
+
+        const photo = photos[nextIndex];
+        const preload = new Image();
+        isTransitioning = true;
+        preload.onload = () => {
+          image.classList.add('is-fading');
+          window.setTimeout(() => {
+            image.src = photo.src;
+            image.alt = photo.alt;
+            image.style.objectPosition = photo.position;
+            image.classList.remove('is-fading');
+            currentIndex = nextIndex;
+            isTransitioning = false;
+          }, 300);
+        };
+        preload.onerror = () => {
+          console.error(`Unable to load approach photo: ${photo.src}`);
+          isTransitioning = false;
+        };
+        preload.src = photo.src;
+      }
+
+      toggleButton.addEventListener('click', () => {
+        userPaused = !userPaused;
+        updateToggleButton();
+      });
+      carousel.addEventListener('mouseenter', () => {
+        pointerInside = true;
+      });
+      carousel.addEventListener('mouseleave', () => {
+        pointerInside = false;
+      });
+      carousel.addEventListener('focusin', () => {
+        focusInside = true;
+      });
+      carousel.addEventListener('focusout', event => {
+        if (!carousel.contains(event.relatedTarget)) focusInside = false;
+      });
+
+      updateToggleButton();
+      window.setInterval(() => {
+        if (!userPaused && !pointerInside && !focusInside) {
+          showPhoto((currentIndex + 1) % photos.length);
+        }
+      }, 6000);
+    }
+
     async function loadFeaturedVideo() {
       const heading = document.getElementById('featured-video-heading');
       const notes = document.getElementById('featured-video-notes');
@@ -242,6 +303,7 @@
       }
     }
 
+    initializeApproachCarousel();
     loadFeaturedVideo();
   </script>
 </body>

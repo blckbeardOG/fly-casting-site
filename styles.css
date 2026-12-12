@@ -159,17 +159,46 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 48% 48% 0.8rem 0.8rem;
-      background:
-        radial-gradient(ellipse at 50% 24%, rgba(226, 200, 157, 0.48), transparent 38%),
-        linear-gradient(180deg, #c8b99f 0%, #8e7e67 47%, #5b5146 48%, #39342f 100%);
+      background: var(--charcoal-deep);
       box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.18);
     }
 
-    .hero-art svg {
+    .hero-art-image {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: opacity 300ms ease;
+    }
+
+    .hero-art-image.is-fading {
+      opacity: 0;
+    }
+
+    .hero-art-pause {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+      min-height: 2.5rem;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 0.4rem;
+      background: rgba(48, 45, 41, 0.84);
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero-art-pause:hover {
+      background: var(--copper);
+    }
+
+    .hero-art-pause:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
     }
 
     .hero-art-caption {
@@ -245,16 +274,12 @@
       box-shadow: 0 0.25rem 0.9rem rgba(41, 38, 34, 0.045);
     }
 
-    .coach-photo-placeholder {
-      display: grid;
-      min-height: 12rem;
-      place-items: center;
-      background: linear-gradient(135deg, #e5ddd1, #b9aa94);
-      color: #514a41;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .coach-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center;
     }
 
     .coach-placeholder {
@@ -412,11 +437,6 @@
       border-top: 1px solid var(--line);
     }
 
-    .group-casting-section {
-      background: var(--cream);
-      border-top: 1px solid var(--line);
-    }
-
     .coaching-card {
       border: 1px solid var(--line);
       border-radius: 0.65rem;
@@ -427,6 +447,20 @@
     .coaching-card-featured {
       border: 2px solid var(--copper);
       box-shadow: 0 0.5rem 1.5rem rgba(172, 92, 33, 0.1);
+    }
+
+    .coaching-options {
+      align-items: stretch;
+    }
+
+    .coaching-options .coaching-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .coaching-options .button-primary {
+      margin-top: auto;
+      min-height: 3.25rem;
     }
 
     .site-footer {
@@ -459,5 +493,11 @@
       .resource-art,
       .resource-video {
         height: 9.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-art-image {
+        transition: none;
       }
     }
