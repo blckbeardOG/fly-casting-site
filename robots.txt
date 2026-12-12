@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flycasting.wbmitchell.com/sitemap.xml

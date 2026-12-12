@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
     :root {
       --ink: #292622;
       --charcoal: #49443d;
@@ -12,6 +16,13 @@
 
     html {
       scroll-behavior: smooth;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus {
+      outline: 3px solid var(--gold) !important;
+      outline-offset: 3px !important;
     }
 
     body {
@@ -321,6 +332,10 @@
       transform: translateY(-4px);
     }
 
+    .resource-card[hidden] {
+      display: none;
+    }
+
     .resource-art,
     .resource-video {
       position: relative;
@@ -468,6 +483,10 @@
       color: #ded8cf;
     }
 
+    .site-footer .nav-link {
+      color: #ded8cf;
+    }
+
     @media (max-width: 900px) {
       .hero-layout {
         grid-template-columns: 1fr;
@@ -497,7 +516,13 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-art-image {
-        transition: none;
+      html,
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }

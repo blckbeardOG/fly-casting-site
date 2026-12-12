@@ -29,16 +29,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install ingestion dependency
-        run: python -m pip install pypdf
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
-      - name: Generate lesson data
+      - name: Install build dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          npm ci
+
+      - name: Build site
         run: |
           python scripts/ingest.py
-          mkdir -p _site
-          cp index.html library.html styles.css lessons.json _site/
-          if [ -d assets ]; then cp -R assets _site/assets; fi
-          if [ -f CNAME ]; then cp CNAME _site/CNAME; fi
+          npm run build:css
+          python scripts/build_site.py
+          python scripts/validate_site.py
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
