@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Library | Castaway's Coaching</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="antialiased">
+  <header class="site-header sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 py-3.5 flex justify-between items-center">
+      <a href="index.html" class="brand-lockup" aria-label="Castaway's Coaching home">
+        <span>Castaway's Coaching</span>
+        <small>Fly Casting</small>
+      </a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#coaches" class="nav-link">Coaches</a>
+        <a href="index.html#instruction" class="nav-link">Coaching</a>
+        <a href="index.html#group-casting" class="nav-link">Group Casting</a>
+      </nav>
+      <a href="index.html#instruction" class="button-primary !py-2.5 !px-4 !text-xs">
+        Book a lesson <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="library" class="library-section px-4 py-16 md:py-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5">
+          <div>
+            <p class="eyebrow mb-2">Castaway's Coaching</p>
+            <h1 class="section-heading text-3xl md:text-4xl text-stone-900">Video-first casting library</h1>
+            <p class="text-stone-600 mt-2 max-w-2xl">Browse casting videos first, followed by technique articles, field guides, and coaching resources.</p>
+          </div>
+          <div class="w-full lg:w-96">
+            <label for="search-input" class="sr-only">Search videos and resources</label>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Try “back cast”, “practice”, or “Spey”"
+              class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 placeholder-stone-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-700"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 mb-8">
+          <div class="flex flex-wrap gap-2" id="filter-bar" aria-label="Filter by topic">
+            <button data-filter="All" class="filter-btn is-active">All</button>
+          </div>
+          <p id="result-count" class="text-xs font-semibold uppercase tracking-wider text-stone-500" aria-live="polite"></p>
+        </div>
+
+        <div id="lesson-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          <p class="text-stone-500 col-span-full py-8 text-center">Loading casting videos and resources...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer text-sm py-8 px-4 text-center">
+    <p class="font-semibold text-white">&copy; 2026 Castaway's Coaching</p>
+    <p class="mt-2">Educational videos embedded via official YouTube creator channels. External articles retain their original source credit.</p>
+  </footer>
+
+  <script>
+    let allLessons = [];
+    let currentCategory = 'All';
+    let currentQuery = '';
+
+    async function loadLessons() {
+      try {
+        const response = await fetch('./lessons.json');
+        if (!response.ok) throw new Error(`Library data request failed: ${response.status}`);
+
+        const lessons = await response.json();
+        if (!Array.isArray(lessons)) throw new Error('Library data must be an array.');
+
+        allLessons = lessons.slice().sort((left, right) =>
+          Number(!left.youtube_id) - Number(!right.youtube_id)
+        );
+        renderFilters();
+        renderLessons();
+      } catch (error) {
+        console.error('Unable to load the casting library.', error);
+        document.getElementById('lesson-grid').innerHTML =
+          '<p class="text-stone-500 col-span-full py-8 text-center">The casting library is unavailable right now. Please try again later.</p>';
+      }
+    }
+
+    function renderFilters() {
+      const categories = [...new Set(allLessons.map(item => item.category).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b));
+      const filters = ['All', ...categories];
+      const filterBar = document.getElementById('filter-bar');
+
+      filterBar.innerHTML = filters.map(category => {
+        const activeClass = category === currentCategory ? 'is-active' : '';
+        return `<button data-filter="${category}" class="filter-btn ${activeClass}">${category}</button>`;
+      }).join('');
+    }
+
+    function renderLessons() {
+      const grid = document.getElementById('lesson-grid');
+      const countEl = document.getElementById('result-count');
+      const query = currentQuery.trim().toLowerCase();
+
+      const filtered = allLessons.filter(item => {
+        const matchesCategory = currentCategory === 'All' || item.category === currentCategory;
+        if (!matchesCategory) return false;
+        if (!query) return true;
+
+        const haystack = [
+          item.title,
+          item.category,
+          item.source,
+          item.coach_notes,
+          item.search_text || ''
+        ].join(' ').toLowerCase();
+
+        return haystack.includes(query);
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${allLessons.length} resources`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p class="text-stone-500 col-span-full py-8 text-center">No matching casting resources found. Try clearing your search filter.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(lesson => {
+        const mediaBlock = lesson.youtube_id
+          ? `<div class="resource-video bg-black">
+               <iframe src="https://www.youtube.com/embed/${lesson.youtube_id}"
+                 title="${lesson.title}" frameborder="0" allowfullscreen loading="lazy"></iframe>
+             </div>`
+          : lesson.resource_url
+          ? `<div class="resource-art"><span>${lesson.resource_type === 'topic' ? 'Topic guide' : 'Field notes'}</span></div>`
+          : `<div class="resource-art"><span>Downloadable field guide</span></div>`;
+
+        return `
+          <article class="resource-card flex flex-col">
+            ${mediaBlock}
+            <div class="resource-content">
+              <span class="resource-category">${lesson.category}</span>
+              <h2 class="resource-title">${lesson.title}</h2>
+              <p class="resource-notes">${lesson.coach_notes}</p>
+              <div class="resource-footer">
+                <span>Source: ${lesson.credit_url
+                  ? `<a href="${lesson.credit_url}" class="hover:underline" target="_blank" rel="noopener noreferrer">${lesson.source}</a>`
+                  : lesson.source}</span>
+                ${lesson.resource_url
+                  ? `<a href="${lesson.resource_url}" class="text-amber-700 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">Read original &rarr;</a>`
+                  : lesson.pdf_url
+                  ? `<a href="${lesson.pdf_url}" class="text-amber-700 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">Download PDF &rarr;</a>`
+                  : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('filter-bar').addEventListener('click', event => {
+      const button = event.target.closest('.filter-btn');
+      if (!button) return;
+      document.querySelectorAll('.filter-btn').forEach(filterButton => {
+        filterButton.classList.remove('is-active');
+      });
+      button.classList.add('is-active');
+      currentCategory = button.dataset.filter;
+      renderLessons();
+    });
+
+    document.getElementById('search-input').addEventListener('input', event => {
+      currentQuery = event.target.value;
+      renderLessons();
+    });
+
+    loadLessons();
+  </script>
+</body>
+</html>
