@@ -1,0 +1,6 @@
+node_modules/
+_site/
+lessons.json
+styles.generated.css
+__pycache__/
+*.py[cod]

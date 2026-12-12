@@ -2,33 +2,32 @@
 
 Static fly-casting coaching site, published with GitHub Pages.
 
-## Site structure
+## Project map
 
-- `index.html` is the homepage, with a rotating featured casting video, coach profiles, lesson options, and group casting details.
-- `library.html` contains the searchable, filterable resource catalog, with videos shown before articles and guides.
-- `styles.css` provides the shared visual styles for both pages.
+- `index.html` is the homepage, with coach profiles, lesson options, and monthly group casting.
+- `library.html` is the searchable library template; the build inserts crawlable resource cards from the catalog.
+- `trout-spey.html` and `saltwater-casting.html` are focused coaching pages.
+- `src/styles.css` is the Tailwind and custom-style source. `styles.generated.css` is temporary build output.
+- `data/sources.json` and `data/curious_fly_caster.json` are catalog inputs; `scripts/ingest.py` generates `lessons.json`.
+- `scripts/build_site.py` creates the deployable `_site/` directory, and `scripts/validate_site.py` checks generated pages, links, and sitemap. Do not edit generated files.
+- `AGENTS.md` is the short guide for future coding sessions. `ROADMAP.md` and `TODO.md` track completed work and the remaining user-dependent improvements.
 
-## Deploy
+## Build and preview locally
 
-The `Deploy site to GitHub Pages` workflow builds the site and publishes it whenever changes are pushed to `main`. It generates `lessons.json` from `data/sources.json`, the curated resource catalog in `data/curious_fly_caster.json`, and any PDFs in `assets/pdfs/` before deployment. External-resource cards link to their original pages and credit The Curious Fly Caster.
+Install dependencies and build the static output:
 
-To enable the first deployment:
+```powershell
+python -m pip install -r requirements.txt
+npm ci
+python scripts/ingest.py
+npm run build:css
+python scripts/build_site.py
+python scripts/validate_site.py
+python -m http.server 8765 --directory _site
+```
 
-1. Push this repository to GitHub.
-2. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. Push to `main`, or run **Actions → Deploy site to GitHub Pages → Run workflow**.
-4. Once the workflow succeeds, the Pages settings page shows the temporary `https://blckbeardog.github.io/fly-casting-site/` URL.
+Open `http://localhost:8765/`. The build reads the curated catalog and YouTube feeds, generates crawlable library cards into static HTML, and keeps search and topic filters client-side.
 
-## Use a subdomain temporarily
+## Deployment and domain
 
-When you choose the subdomain (for example, `casting.yourdomain.com`), configure it with your domain registrar:
-
-1. Add a DNS `CNAME` record for the subdomain, pointing to `blckbeardog.github.io` (do not include a path).
-2. Add a file named `CNAME` at the site root containing only the full subdomain, such as `casting.yourdomain.com`.
-3. In **Settings → Pages → Custom domain**, enter the same subdomain and save. Enable **Enforce HTTPS** after DNS verification completes.
-
-The workflow stages both HTML pages, the shared stylesheet, and lesson data, and includes the `CNAME` file when present. When you later move to a new domain, update the DNS record, the `CNAME` file, and the Pages custom-domain setting to match.
-
-## Local preview
-
-Run `python scripts/ingest.py`, then serve the repository root with a local web server (for example, `python -m http.server`). The site fetches the generated `lessons.json` file at runtime.
+The GitHub Actions workflow builds and deploys `_site/` to GitHub Pages whenever changes reach `main`. The repository `CNAME` currently points to `flycasting.wbmitchell.com`; update it, the DNS record, and the Pages custom-domain setting together when moving to the permanent domain.
