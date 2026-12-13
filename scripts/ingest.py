@@ -36,6 +36,8 @@ def fetch_youtube_rss(feed_cfg):
 
 def infer_category(text):
     lower = text.lower()
+    if any(k in lower for k in ["saltwater", "salt water", "salt-water"]):
+        return "Saltwater"
     if any(k in lower for k in ["spey", "skagit", "scandi", "two-hand", "anchor"]):
         return "Spey"
     if any(k in lower for k in ["haul", "distance", "wind", "shoot"]):
