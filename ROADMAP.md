@@ -11,6 +11,7 @@
 - Added a branded 1200×630 social preview image to every page.
 - Renamed the Video Library to the Casting Library, curated PDF titles and notes, and made the deploy fail if the YouTube feeds can't be fetched.
 - Resized and recompressed the coach and homepage photos.
+- Pointed every booking button to a Google Form and replaced the in-browser calendar editor with the public Google Calendar embed.
 
 See issue #18 for the current audit checklist and open decisions.
 

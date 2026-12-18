@@ -3,7 +3,7 @@ import json
 import re
 import shutil
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,6 +11,10 @@ OUTPUT = ROOT / "_site"
 START_MARKER = "<!-- RESOURCE_CARDS_START -->"
 END_MARKER = "<!-- RESOURCE_CARDS_END -->"
 VIDEO_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{11}$")
+BOOKING_CONFIG = ROOT / "data" / "booking.json"
+PAGE_FILES = ("index.html", "library.html", "trout-spey.html", "saltwater-casting.html")
+FORM_URL_PATTERN = re.compile(r"^https://(?:docs\.google\.com/forms/\S+|forms\.gle/\S+)$")
+CALENDAR_ID_PATTERN = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+$")
 
 
 def safe_href(value):
@@ -21,6 +25,52 @@ def safe_href(value):
     if not parsed.scheme and not value.startswith(("//", "/")) and ".." not in Path(value).parts:
         return value
     return ""
+
+
+def booking_placeholders():
+    """Build the {{TOKEN}} values for booking links and the calendar embed."""
+    config = json.loads(BOOKING_CONFIG.read_text(encoding="utf-8"))
+    form_url = str(config.get("booking_form_url") or "").strip()
+    calendar_id = str(config.get("google_calendar_id") or "").strip()
+    time_zone = str(config.get("calendar_time_zone") or "America/New_York").strip()
+
+    if not FORM_URL_PATTERN.fullmatch(form_url):
+        raise ValueError(
+            "Set booking_form_url in data/booking.json to the Google Form's share link "
+            "(https://forms.gle/... or https://docs.google.com/forms/...)."
+        )
+    if not CALENDAR_ID_PATTERN.fullmatch(calendar_id):
+        raise ValueError(
+            "Set google_calendar_id in data/booking.json to the public Google Calendar ID "
+            "(Calendar settings > Integrate calendar > Calendar ID)."
+        )
+
+    embed_query = urlencode({
+        "src": calendar_id,
+        "ctz": time_zone,
+        "mode": "MONTH",
+        "showPrint": "0",
+        "showTitle": "0",
+        "showCalendars": "0",
+        "showTz": "0",
+    })
+    encoded_id = quote(calendar_id, safe="")
+    values = {
+        "BOOKING_FORM_URL": form_url,
+        "CALENDAR_EMBED_URL": f"https://calendar.google.com/calendar/embed?{embed_query}",
+        "CALENDAR_SUBSCRIBE_URL": f"https://calendar.google.com/calendar/render?{urlencode({'cid': calendar_id})}",
+        "CALENDAR_ICAL_URL": f"https://calendar.google.com/calendar/ical/{encoded_id}/public/basic.ics",
+    }
+    return {key: html.escape(value, quote=True) for key, value in values.items()}
+
+
+def fill_placeholders(content, values):
+    for key, value in values.items():
+        content = content.replace("{{" + key + "}}", value)
+    leftover = re.search(r"\{\{[A-Z_]+\}\}", content)
+    if leftover:
+        raise ValueError(f"Unknown page placeholder: {leftover.group(0)}")
+    return content
 
 
 def render_card(lesson):
@@ -115,17 +165,22 @@ def main():
     if not stylesheet.is_file():
         raise FileNotFoundError("Run `npm run build:css` before building the site.")
 
+    placeholders = booking_placeholders()
+
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir()
 
-    for filename in ("index.html", "trout-spey.html", "saltwater-casting.html", "robots.txt", "sitemap.xml", "CNAME"):
+    for filename in ("robots.txt", "sitemap.xml", "CNAME"):
         source = ROOT / filename
         if source.is_file():
             shutil.copy2(source, OUTPUT / filename)
 
-    library_template = (ROOT / "library.html").read_text(encoding="utf-8")
-    (OUTPUT / "library.html").write_text(render_library(library_template, lessons), encoding="utf-8")
+    for filename in PAGE_FILES:
+        content = (ROOT / filename).read_text(encoding="utf-8")
+        if filename == "library.html":
+            content = render_library(content, lessons)
+        (OUTPUT / filename).write_text(fill_placeholders(content, placeholders), encoding="utf-8")
     shutil.copy2(stylesheet, OUTPUT / "styles.css")
     shutil.copy2(ROOT / "lessons.json", OUTPUT / "lessons.json")
     shutil.copytree(ROOT / "assets", OUTPUT / "assets")
