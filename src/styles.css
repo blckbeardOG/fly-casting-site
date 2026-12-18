@@ -28,13 +28,81 @@
     body {
       background: var(--cream);
       color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     .site-header {
       background: var(--paper);
       border-bottom: 1px solid rgba(51, 71, 67, 0.12);
       color: var(--ink);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      position: relative;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 0.45rem;
+      background: var(--paper);
+      color: var(--charcoal);
+    }
+
+    .menu-toggle-lines,
+    .menu-toggle-lines::before,
+    .menu-toggle-lines::after {
+      display: block;
+      width: 1.1rem;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .menu-toggle-lines {
+      position: relative;
+    }
+
+    .menu-toggle-lines::before,
+    .menu-toggle-lines::after {
+      position: absolute;
+      left: 0;
+      content: "";
+    }
+
+    .menu-toggle-lines::before {
+      top: -0.38rem;
+    }
+
+    .menu-toggle-lines::after {
+      top: 0.38rem;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle-lines {
+      background: transparent;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle-lines::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle-lines::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+
+    .mobile-nav {
+      display: none;
     }
 
     .brand-lockup {
@@ -66,10 +134,13 @@
       font-size: 0.82rem;
       font-weight: 700;
       transition: color 160ms ease;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.28rem;
     }
 
     .nav-link:hover {
       color: #376761;
+      text-decoration: underline;
     }
 
     .button-primary,
@@ -78,11 +149,12 @@
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      border-radius: 0.4rem;
+      border-radius: 0.5rem;
       font-size: 0.88rem;
       font-weight: 700;
       padding: 0.85rem 1.2rem;
-      transition: transform 160ms ease, background-color 160ms ease;
+      transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+      text-decoration: none;
     }
 
     .button-primary {
@@ -93,6 +165,7 @@
     .button-primary:hover {
       background: #376761;
       transform: translateY(-2px);
+      box-shadow: 0 0.55rem 1.2rem rgba(38, 52, 49, 0.16);
     }
 
     .button-secondary {
@@ -112,6 +185,20 @@
         radial-gradient(ellipse at 70% 8%, rgba(201, 169, 110, 0.28), transparent 35%),
         linear-gradient(118deg, var(--charcoal-deep), var(--charcoal) 58%, var(--stone));
       color: white;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -12rem;
+      bottom: -15rem;
+      width: 34rem;
+      height: 34rem;
+      border: 1px solid rgba(201, 169, 110, 0.16);
+      border-radius: 50%;
+      content: "";
+      box-shadow:
+        0 0 0 3rem rgba(201, 169, 110, 0.035),
+        0 0 0 7rem rgba(201, 169, 110, 0.025);
     }
 
     .hero-layout {
@@ -274,6 +361,7 @@
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 700;
       letter-spacing: -0.035em;
+      line-height: 1.12;
     }
 
     .coaches-section {
@@ -287,6 +375,12 @@
       border-radius: 0.65rem;
       background: var(--paper);
       box-shadow: 0 0.25rem 0.9rem rgba(32, 42, 41, 0.045);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .coach-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0.85rem 2rem rgba(32, 42, 41, 0.1);
     }
 
     .coach-photo {
@@ -461,6 +555,7 @@
       border-radius: 0.65rem;
       background: var(--paper);
       padding: 1.6rem;
+      box-shadow: 0 0.25rem 0.9rem rgba(32, 42, 41, 0.035);
     }
 
     .coaching-card-featured {
@@ -491,6 +586,27 @@
       color: var(--cream);
     }
 
+    #search-input {
+      min-height: 3.1rem;
+      border-color: var(--line);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    #search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(71, 127, 120, 0.13);
+    }
+
+    .featured-video-player:empty::before {
+      display: grid;
+      position: absolute;
+      inset: 0;
+      place-items: center;
+      color: rgba(241, 242, 234, 0.68);
+      content: "Featured casting video";
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
     @media (max-width: 900px) {
       .hero-layout {
         grid-template-columns: 1fr;
@@ -500,6 +616,55 @@
 
       .hero-art {
         min-height: 20rem;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .desktop-nav,
+      .header-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        margin-left: auto;
+      }
+
+      .mobile-nav {
+        position: absolute;
+        top: calc(100% + 0.75rem);
+        right: 1.25rem;
+        left: 1.25rem;
+        z-index: 20;
+        display: grid;
+        gap: 0.15rem;
+        padding: 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: var(--paper);
+        box-shadow: 0 1rem 2.5rem rgba(32, 42, 41, 0.16);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-0.45rem);
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .mobile-nav.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .mobile-nav .nav-link {
+        padding: 0.85rem 0.9rem;
+        border-radius: 0.45rem;
+      }
+
+      .mobile-nav .nav-link:hover {
+        background: #eef1eb;
+        text-decoration: none;
       }
     }
 
