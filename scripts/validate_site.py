@@ -24,6 +24,14 @@ def validate_page(filename):
             raise ValueError(f"{filename} is missing its {requirement}.")
     if len(re.findall(r"<h1\b", content)) != 1:
         raise ValueError(f"{filename} must contain exactly one h1 heading.")
+    if re.search(r"\{\{[A-Z_]+\}\}", content):
+        raise ValueError(f"{filename} still contains an unfilled {{{{PLACEHOLDER}}}}.")
+    if "Book a lesson" in content and not re.search(
+        r'href="https://(?:docs\.google\.com/forms/|forms\.gle/)[^"]+"[^>]*>\s*Book a lesson', content
+    ):
+        raise ValueError(f"{filename} has a Book a lesson button that does not open the booking form.")
+    if filename == "index.html" and "https://calendar.google.com/calendar/embed?" not in content:
+        raise ValueError("index.html is missing the Google Calendar embed.")
     if "cdn.tailwindcss.com" in content:
         raise ValueError(f"{filename} still loads the Tailwind CDN.")
     for structured_data in re.findall(
