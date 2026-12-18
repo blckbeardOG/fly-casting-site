@@ -249,6 +249,11 @@
     saveButton.textContent = "Add event";
   };
 
+  const closeDialog = () => {
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  };
+
   const editEvent = (id) => {
     const event = events.find((candidate) => candidate.id === id);
     if (!event) return;
@@ -280,6 +285,7 @@
     saveLocalEvents();
     resetForm();
     render();
+    closeDialog();
   });
 
   document.getElementById("calendar-event-reset").addEventListener("click", resetForm);
@@ -288,8 +294,7 @@
     else dialog.setAttribute("open", "");
   });
   document.getElementById("calendar-admin-close").addEventListener("click", () => {
-    if (typeof dialog.close === "function") dialog.close();
-    else dialog.removeAttribute("open");
+    closeDialog();
   });
   document.getElementById("calendar-prev").addEventListener("click", () => {
     visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
