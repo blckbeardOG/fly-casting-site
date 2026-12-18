@@ -6,6 +6,18 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pypdf import PdfReader
 
+# In CI (LIBRARY_STRICT=1) a missing feed or uncatalogued PDF fails the build,
+# so a bad fetch never replaces the live library with a smaller one.
+STRICT = os.environ.get("LIBRARY_STRICT") == "1"
+PDF_CATALOG_PATH = "data/pdf_catalog.json"
+
+
+def load_pdf_catalog(path=PDF_CATALOG_PATH):
+    if not os.path.exists(path):
+        return {}
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f).get("items", {})
+
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
     "yt": "http://www.youtube.com/xml/schemas/2015",
@@ -46,8 +58,10 @@ def infer_category(text):
         return "Troubleshooting"
     return "Beginner"
 
-def parse_local_pdfs(pdf_dir="assets/pdfs", existing_urls=None):
+def parse_local_pdfs(pdf_dir="assets/pdfs", existing_urls=None, catalog=None, problems=None):
     existing_urls = existing_urls or set()
+    catalog = catalog if catalog is not None else load_pdf_catalog()
+    problems = problems if problems is not None else []
     pdf_items = []
 
     for filepath in sorted(glob.glob(os.path.join(pdf_dir, "*.pdf"))):
@@ -78,14 +92,25 @@ def parse_local_pdfs(pdf_dir="assets/pdfs", existing_urls=None):
         except Exception as e:
             print(f"Warning: Could not parse {filepath}: {e}")
 
+        category = infer_category(f"{filename} {title}")
+        source = "PDF Reference Guide"
+        entry = catalog.get(os.path.basename(filepath))
+        if entry:
+            title = entry.get("title") or title
+            snippet = entry.get("note") or snippet
+            category = entry.get("category") or category
+            source = entry.get("source") or source
+        else:
+            problems.append(f"{os.path.basename(filepath)} has no entry in {PDF_CATALOG_PATH}")
+
         pdf_items.append({
             "title": title,
             "youtube_id": "",
-            "category": infer_category(f"{filename} {title}"),
-            "source": "PDF Reference Guide",
+            "category": category,
+            "source": source,
             "coach_notes": snippet,
             "pdf_url": rel_path,
-            "search_text": searchable_excerpt
+            "search_text": f"{title} {snippet} {searchable_excerpt}".strip()
         })
 
     return pdf_items
@@ -105,13 +130,23 @@ def main():
 
     existing_pdfs = {item.get("pdf_url") for item in lessons if item.get("pdf_url")}
 
-    lessons.extend(parse_local_pdfs("assets/pdfs", existing_pdfs))
+    problems = []
+    lessons.extend(parse_local_pdfs("assets/pdfs", existing_pdfs, problems=problems))
 
     for feed in config.get("rss_feeds", []):
         try:
-            lessons.extend(fetch_youtube_rss(feed))
+            videos = fetch_youtube_rss(feed)
         except Exception as e:
-            print(f"Warning: Could not fetch {feed['source']}: {e}")
+            problems.append(f"Could not fetch {feed['source']}: {e}")
+            continue
+        if not videos:
+            problems.append(f"{feed['source']} feed returned no videos")
+        lessons.extend(videos)
+
+    for problem in problems:
+        print(f"{'Error' if STRICT else 'Warning'}: {problem}")
+    if STRICT and problems:
+        raise SystemExit("Library ingest failed in strict mode; the live site was left unchanged.")
 
     with open("lessons.json", "w", encoding="utf-8") as out:
         json.dump(lessons, out, indent=2)

@@ -8,7 +8,8 @@ Static fly-casting coaching site, published with GitHub Pages.
 - `library.html` is the searchable library template; the build inserts crawlable resource cards from the catalog.
 - `trout-spey.html` and `saltwater-casting.html` are focused coaching pages.
 - `src/styles.css` is the Tailwind and custom-style source. `styles.generated.css` is temporary build output.
-- `data/sources.json` and `data/curious_fly_caster.json` are catalog inputs; `scripts/ingest.py` generates `lessons.json`.
+- `data/sources.json`, `data/curious_fly_caster.json` and `data/pdf_catalog.json` (titles and notes for files in `assets/pdfs/`) are catalog inputs; `scripts/ingest.py` generates `lessons.json`. The deploy sets `LIBRARY_STRICT=1`, so a failed YouTube feed or uncatalogued PDF stops the deploy instead of shrinking the library.
+- `assets/social-preview.jpg` is the 1200×630 link-preview image used by every page.
 - `scripts/build_site.py` creates the deployable `_site/` directory, and `scripts/validate_site.py` checks generated pages, links, and sitemap. Do not edit generated files.
 - `AGENTS.md` is the short guide for future coding sessions. `ROADMAP.md` and `TODO.md` track completed work and the remaining user-dependent improvements.
 

@@ -40,6 +40,8 @@ jobs:
           npm ci
 
       - name: Build site
+        env:
+          LIBRARY_STRICT: "1"
         run: |
           python scripts/ingest.py
           npm run build:css

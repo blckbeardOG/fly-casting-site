@@ -132,7 +132,7 @@ async function loadFeaturedVideo() {
     player.replaceChildren(iframe);
 
     heading.textContent = video.title || 'Featured casting video';
-    notes.textContent = video.coach_notes || 'Watch a casting demonstration from our video library.';
+    notes.textContent = video.coach_notes || 'Watch a casting demonstration from our casting library.';
     source.textContent = video.source ? `Video courtesy of ${video.source}` : 'Featured video';
   } catch (error) {
     console.error('Unable to load the featured casting video.', error);
