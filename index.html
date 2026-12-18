@@ -135,10 +135,6 @@
             <p class="eyebrow mb-2">Lead Coach</p>
             <h3 class="section-heading text-xl mb-2">Michael Helms</h3>
             <p class="text-stone-600 text-sm">Specializes in single-hand Spey, casting mechanics, and double hauls.</p>
-            <div class="coach-placeholder mt-4">
-              <p>Email placeholder</p>
-              <p class="mt-1">Social media link placeholders</p>
-            </div>
           </div>
         </article>
         <article class="coach-card">
@@ -148,10 +144,6 @@
             <h3 class="section-heading text-xl mb-2">Brower Moffitt</h3>
             <p class="text-stone-600 text-sm">Focuses on saltwater techniques and double hauling, and is available for saltwater demos and talks.</p>
             <a class="mt-3 inline-block text-amber-700 font-semibold hover:underline" href="saltwater-casting.html">Explore saltwater coaching &rarr;</a>
-            <div class="coach-placeholder mt-4">
-              <p>Email placeholder</p>
-              <p class="mt-1">Social media link placeholders</p>
-            </div>
           </div>
         </article>
         <article class="coach-card">
@@ -160,10 +152,6 @@
             <p class="eyebrow mb-2">Casting Coach</p>
             <h3 class="section-heading text-xl mb-2">Bill Mitchell</h3>
             <p class="text-stone-600 text-sm">Focuses on mentoring students through the FFI Skills Program.</p>
-            <div class="coach-placeholder mt-4">
-              <p>Email placeholder</p>
-              <p class="mt-1">Social media link placeholders</p>
-            </div>
           </div>
         </article>
       </div>
@@ -186,7 +174,7 @@
         </div>
         <div class="flex flex-col gap-3 md:items-end">
           <p class="font-bold text-stone-800">Monthly &bull; 10 a.m. to 2 p.m.</p>
-          <a href="mailto:coach@example.com?subject=Free%20Monthly%20Group%20Casting" class="button-primary">Ask about the next event <span aria-hidden="true">&rarr;</span></a>
+          <a href="#casting-calendar" class="button-primary">View the calendar <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <div class="coaching-options grid md:grid-cols-3 gap-6">
@@ -194,24 +182,106 @@
           <h3 class="section-heading text-xl mb-2">1-on-1 On-Water / Grass Session</h3>
           <p class="text-stone-600 text-sm mb-4">90-minute private session diagnosing stroke path, timing, grip, and loop control tailored to your rod setup.</p>
           <p class="font-bold text-stone-800 mb-4">$120 / Session</p>
-          <a href="mailto:coach@example.com?subject=Private%20Casting%20Lesson" class="button-primary w-full">Schedule session <span aria-hidden="true">&rarr;</span></a>
+          <a href="#casting-calendar" class="button-primary w-full">View available sessions <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="coaching-card">
           <h3 class="section-heading text-xl mb-2">Remote Video Stroke Analysis</h3>
           <p class="text-stone-600 text-sm mb-4">Send two 30-second smartphone clips (side &amp; rear angles). Receive a frame-by-frame telestrator breakdown and custom drill plan.</p>
           <p class="font-bold text-stone-800 mb-4">$45 / Analysis</p>
-          <a href="mailto:coach@example.com?subject=Video%20Stroke%20Analysis" class="button-primary w-full">Submit your video <span aria-hidden="true">&rarr;</span></a>
+          <a href="#casting-calendar" class="button-primary w-full">View available sessions <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="coaching-card">
           <h3 class="section-heading text-xl mb-2">Trout Spey &amp; Two-Handed Clinic</h3>
           <p class="text-stone-600 text-sm mb-4">Master anchor placement, D-loop formation, and Snap-T casts for swinging streamers and soft hackles. <span class="block text-xs text-stone-500">Double Spey &mdash; Coming soon</span></p>
           <a class="mb-4 text-amber-700 font-semibold hover:underline" href="trout-spey.html">Explore Trout Spey coaching &rarr;</a>
           <p class="font-bold text-stone-800 mb-4">$150 / Half-Day</p>
-          <a href="mailto:coach@example.com?subject=Trout%20Spey%20Clinic" class="button-primary w-full">Join the next clinic <span aria-hidden="true">&rarr;</span></a>
+          <a href="#casting-calendar" class="button-primary w-full">View clinic dates <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </div>
   </section>
+
+  <section id="casting-calendar" class="calendar-section px-4 py-16 md:py-20" aria-labelledby="calendar-heading">
+    <div class="max-w-7xl mx-auto">
+      <div class="calendar-heading-row">
+        <div>
+          <p class="eyebrow mb-2">Sessions &amp; clinics</p>
+          <h2 id="calendar-heading" class="section-heading text-3xl md:text-4xl">Casting calendar</h2>
+          <p class="mt-3 text-stone-600">View upcoming group casts, private sessions, and clinics.</p>
+        </div>
+        <button type="button" id="calendar-admin-open" class="button-secondary-dark">Calendar admin</button>
+      </div>
+
+      <div class="calendar-layout">
+        <div class="calendar-panel">
+          <div class="calendar-toolbar">
+            <button type="button" id="calendar-prev" class="calendar-nav-button" aria-label="Previous month">&larr;</button>
+            <h3 id="calendar-month" class="section-heading text-xl" aria-live="polite"></h3>
+            <button type="button" id="calendar-next" class="calendar-nav-button" aria-label="Next month">&rarr;</button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" role="group" aria-label="Monthly casting schedule"></div>
+        </div>
+        <aside class="calendar-agenda" aria-labelledby="agenda-heading">
+          <p class="eyebrow mb-2">Upcoming</p>
+          <h3 id="agenda-heading" class="section-heading text-xl">Next casting dates</h3>
+          <div id="calendar-agenda-list" class="calendar-agenda-list" aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="calendar-admin-dialog" class="calendar-admin-dialog" aria-labelledby="calendar-admin-title">
+    <div class="calendar-admin-header">
+      <div>
+        <p class="eyebrow mb-1">Self-contained editor</p>
+        <h2 id="calendar-admin-title" class="section-heading text-2xl">Manage casting calendar</h2>
+      </div>
+      <button type="button" id="calendar-admin-close" class="calendar-admin-close" aria-label="Close calendar admin">&times;</button>
+    </div>
+    <form id="calendar-event-form" class="calendar-event-form">
+      <input type="hidden" id="calendar-event-id" />
+      <label>
+        Event title
+        <input type="text" id="calendar-event-title" required maxlength="80" placeholder="Monthly group casting" />
+      </label>
+      <div class="calendar-form-row">
+        <label>
+          Date
+          <input type="date" id="calendar-event-date" required />
+        </label>
+        <label>
+          Start time
+          <input type="time" id="calendar-event-time" />
+        </label>
+      </div>
+      <label>
+        Location
+        <input type="text" id="calendar-event-location" maxlength="120" placeholder="On-water or grass location" />
+      </label>
+      <label>
+        Details
+        <textarea id="calendar-event-details" rows="3" maxlength="500" placeholder="Session format, meeting point, or what to bring"></textarea>
+      </label>
+      <div class="calendar-admin-actions">
+        <button type="submit" id="calendar-event-save" class="button-primary">Add event</button>
+        <button type="button" id="calendar-event-reset" class="button-secondary-dark">Clear form</button>
+      </div>
+    </form>
+    <div class="calendar-event-manager">
+      <div class="calendar-manager-toolbar">
+        <h3 class="section-heading text-lg">Scheduled events</h3>
+        <div>
+          <button type="button" id="calendar-export" class="button-secondary-dark">Export JSON</button>
+          <button type="button" id="calendar-import" class="button-secondary-dark">Import JSON</button>
+          <input type="file" id="calendar-import-file" accept=".json,application/json" hidden />
+        </div>
+      </div>
+      <div id="calendar-admin-list" class="calendar-admin-list"></div>
+    </div>
+  </dialog>
   </main>
 
   <footer class="site-footer text-sm py-8 px-4 text-center">
@@ -224,6 +294,7 @@
   </footer>
 
   <script src="scripts/site.js" defer></script>
+  <script src="scripts/calendar.js" defer></script>
   <script src="scripts/home.js" defer></script>
 </body>
 </html>

@@ -129,6 +129,7 @@ def main():
     shutil.copy2(stylesheet, OUTPUT / "styles.css")
     shutil.copy2(ROOT / "lessons.json", OUTPUT / "lessons.json")
     shutil.copytree(ROOT / "assets", OUTPUT / "assets")
+    shutil.copytree(ROOT / "data", OUTPUT / "data")
 
     output_scripts = OUTPUT / "scripts"
     output_scripts.mkdir()
