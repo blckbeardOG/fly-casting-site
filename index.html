@@ -58,18 +58,28 @@
 
   <!-- Navigation -->
   <header class="site-header sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-5 py-3.5 flex justify-between items-center">
+    <div class="header-inner max-w-7xl mx-auto px-5 py-3.5 flex justify-between items-center">
       <a href="#" class="brand-lockup" aria-label="Castaway's Coaching home">
         <span>Castaway's Coaching</span>
         <small>Fly Casting</small>
       </a>
-      <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
+      <nav class="desktop-nav hidden md:flex items-center gap-8" aria-label="Main navigation">
         <a href="library.html" class="nav-link">Video Library</a>
         <a href="#coaches" class="nav-link">Coaches</a>
         <a href="#instruction" class="nav-link">Coaching</a>
         <a href="#group-casting" class="nav-link">Group Casting</a>
       </nav>
-      <a href="#instruction" class="button-primary !py-2.5 !px-4 !text-xs">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open navigation">
+        <span class="menu-toggle-lines" aria-hidden="true"></span>
+      </button>
+      <nav id="mobile-navigation" class="mobile-nav" aria-label="Mobile navigation">
+        <a href="library.html" class="nav-link">Video Library</a>
+        <a href="#coaches" class="nav-link">Coaches</a>
+        <a href="#instruction" class="nav-link">Coaching</a>
+        <a href="#group-casting" class="nav-link">Group Casting</a>
+        <a href="#instruction" class="nav-link">Book a lesson</a>
+      </nav>
+      <a href="#instruction" class="header-cta button-primary !py-2.5 !px-4 !text-xs">
         Book a lesson <span aria-hidden="true">&rarr;</span>
       </a>
     </div>
@@ -213,6 +223,7 @@
     </nav>
   </footer>
 
+  <script src="scripts/site.js" defer></script>
   <script src="scripts/home.js" defer></script>
 </body>
 </html>
