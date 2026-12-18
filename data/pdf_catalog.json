@@ -1,0 +1,87 @@
+{
+  "_comment": "Curated labels for files in assets/pdfs/, keyed by file name. scripts/ingest.py uses these instead of PDF metadata. Add an entry whenever a PDF is added.",
+  "items": {
+    "2009.SUMMER.LOOP.pdf": {
+      "title": "The Loop, Summer 2009",
+      "category": "Teaching",
+      "source": "Federation of Fly Fishers",
+      "note": "Summer 2009 issue of the Federation of Fly Fishers journal for certified casting instructors, opening with \"Five Essentials\" by Bill and Jay Gammel."
+    },
+    "2009OrvisGuideRendezvousCasting.pdf": {
+      "title": "The Orvis Progressive Method to Teaching Fly Casting",
+      "category": "Teaching",
+      "source": "Orvis",
+      "note": "Presentation from the 2009 Orvis Guide Rendezvous on how Orvis fly fishing schools teach casting step by step."
+    },
+    "28152-FG-Module-Extension-Support-Materials-Fishing-Mar26-15-Fly-Casting-NEW-3.pdf": {
+      "title": "Fly Casting Basics: How the Rod and Line Work",
+      "category": "Beginner",
+      "note": "Two-page introduction for new casters: why the fly line carries the cast, how the rod bends and recovers, and why rhythm beats strength."
+    },
+    "DoesTheAnchorLoadTheRod.pdf": {
+      "title": "Does the Anchor Load the Rod?",
+      "category": "Spey",
+      "source": "FFI Fly Casting Mechanics Committee",
+      "note": "Experiments testing whether a water anchor adds rod bend in roll and Spey casts, and what actually makes anchored casts work better on water."
+    },
+    "FFIPhysicsTermsforFlyCasting-2025.SUMMER.LOOP.pdf": {
+      "title": "FFI Physics Terms for Fly Casting",
+      "category": "Mechanics",
+      "source": "Fly Fishers International",
+      "note": "Introduction to FFI's continuing-education glossary of physics terms for describing casting mechanics accurately (The Loop, Summer 2025)."
+    },
+    "FFI_FCSD_Saltwater_Angler_Guide.pdf": {
+      "title": "Saltwater Angler's Guide (2022 edition)",
+      "category": "Saltwater",
+      "source": "Fly Fishers International",
+      "note": "FFI Skills Development tips for casting from the bow of a flats skiff. Superseded by the 2023 Saltwater Ladder Angler Guide."
+    },
+    "FFI_FCSD_Saltwater_Ladder_Angler_Guide_2023.pdf": {
+      "title": "Saltwater Skills Ladder: Angler Guide (2023)",
+      "category": "Saltwater",
+      "source": "Fly Fishers International",
+      "note": "FFI's guide to the saltwater skills ladder, covering tackle, casting performance and practice for fishing from a skiff."
+    },
+    "FFI_FCSD_Saltwater_Ladder_Level_3_2023.pdf": {
+      "title": "Saltwater Skills Ladder: Level 3 (2023)",
+      "category": "Saltwater",
+      "source": "Fly Fishers International",
+      "note": "Level 3 skills and test setup from FFI's saltwater ladder, including definitions and the bow-of-the-skiff scenario."
+    },
+    "FFI_Single-hand_Spey_Sequence_Guide_2023.pdf": {
+      "title": "Single-Hand Spey Skills Sequence and User Guide (2023)",
+      "category": "Spey",
+      "source": "Fly Fishers International",
+      "note": "FFI's single-hand Spey ladder: the skills sequence, drills, practice tips and Spey casting foundations."
+    },
+    "Fly_Fishing_Skills_Instruction_Guide.pdf": {
+      "title": "Fly Fishing Skills Instruction Guide",
+      "category": "Beginner",
+      "note": "Overview of the physical and judgment skills of fly fishing, from casting and line management to reading water and rigging (March 2026)."
+    },
+    "HowDoesHaulingWork.pdf": {
+      "title": "How Does Hauling Work?",
+      "category": "Distance & Wind",
+      "source": "FFI Fly Casting Mechanics Team",
+      "note": "Demonstrations and measurements showing that hauling speeds the line by pulling it through the guides, not by adding rod load."
+    },
+    "IsAFlyRodPrimarilyASpringOrALever.pdf": {
+      "title": "Is a Fly Rod Primarily a Spring or a Lever?",
+      "category": "Mechanics",
+      "source": "FFI Fly Casting Mechanics Team",
+      "note": "Topic review of the \"bend it to send it\" debate, concluding that rods act more like levers than springs in typical casts (The Loop, Fall 2025)."
+    },
+    "Sexyloops_flycasting.pdf": {
+      "title": "Sexyloops Fly Casting: Basic Principles",
+      "category": "Mechanics",
+      "source": "Sexyloops",
+      "note": "Guide to casting fundamentals including basic principles, casting styles, grip and loop shape."
+    },
+    "orviscastbooklet.pdf": {
+      "title": "Master Your Fly Casting: From Novice to Masters",
+      "category": "Practice",
+      "source": "Jim C. Chapralis",
+      "note": "A ten-level progressive practice program for building casting skill, written by Jim C. Chapralis."
+    }
+  }
+}
