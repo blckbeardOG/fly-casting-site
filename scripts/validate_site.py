@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
-PAGES = ("index.html", "library.html", "trout-spey.html", "saltwater-casting.html")
+PAGES = ("index.html", "library.html", "trout-spey.html")
 
 
 def validate_page(filename):

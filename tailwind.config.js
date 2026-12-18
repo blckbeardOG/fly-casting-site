@@ -3,7 +3,6 @@ module.exports = {
     "./index.html",
     "./library.html",
     "./trout-spey.html",
-    "./saltwater-casting.html",
     "./scripts/**/*.js",
     "./scripts/**/*.py"
   ],

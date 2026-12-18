@@ -12,7 +12,7 @@ START_MARKER = "<!-- RESOURCE_CARDS_START -->"
 END_MARKER = "<!-- RESOURCE_CARDS_END -->"
 VIDEO_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{11}$")
 BOOKING_CONFIG = ROOT / "data" / "booking.json"
-PAGE_FILES = ("index.html", "library.html", "trout-spey.html", "saltwater-casting.html")
+PAGE_FILES = ("index.html", "library.html", "trout-spey.html")
 FORM_URL_PATTERN = re.compile(r"^https://(?:docs\.google\.com/forms/\S+|forms\.gle/\S+)$")
 CALENDAR_ID_PATTERN = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+$")
 
