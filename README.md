@@ -6,7 +6,7 @@ Static fly-casting coaching site, published with GitHub Pages.
 
 - `index.html` is the homepage, with coach profiles, lesson options, and monthly group casting.
 - `library.html` is the searchable library template; the build inserts crawlable resource cards from the catalog.
-- `trout-spey.html` and `saltwater-casting.html` are focused coaching pages.
+- `trout-spey.html` is the focused Trout Spey coaching page.
 - `src/styles.css` is the Tailwind and custom-style source. `styles.generated.css` is temporary build output.
 - `data/sources.json`, `data/curious_fly_caster.json` and `data/pdf_catalog.json` (titles and notes for files in `assets/pdfs/`) are catalog inputs; `scripts/ingest.py` generates `lessons.json`. The deploy sets `LIBRARY_STRICT=1`, so a failed YouTube feed or uncatalogued PDF stops the deploy instead of shrinking the library.
 - `data/booking.json` holds the Google Form share link that every booking button opens and the public Google Calendar ID embedded on the homepage. `scripts/build_site.py` fills the `{{BOOKING_FORM_URL}}` and `{{CALENDAR_...}}` placeholders in the pages from it and stops the build if either value is missing. To post casting dates, add events to that Google Calendar; the site updates on its own.

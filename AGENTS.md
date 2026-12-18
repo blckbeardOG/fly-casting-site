@@ -1,7 +1,7 @@
 # Project guide
 
 - This is a static GitHub Pages site; do not add a framework or runtime service.
-- `index.html` is the homepage, `library.html` is the library template, and the service landing pages are `trout-spey.html` and `saltwater-casting.html`.
+- `index.html` is the homepage, `library.html` is the library template, and the service landing page is `trout-spey.html`.
 - Edit `src/styles.css` for source styles. `npm run build:css` generates the ignored `styles.generated.css`.
 - `data/sources.json`, `data/curious_fly_caster.json` and `data/pdf_catalog.json` are catalog inputs. `scripts/ingest.py` generates ignored `lessons.json`; `scripts/build_site.py` creates the deployable `_site/` output and crawlable library markup.
 - Browser code belongs in `scripts/home.js` or `scripts/library.js`; avoid inline JavaScript and duplicated catalog content.
