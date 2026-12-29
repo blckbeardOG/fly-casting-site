@@ -32,4 +32,4 @@ Open `http://localhost:8765/`. The build reads the curated catalog and YouTube f
 
 ## Deployment and domain
 
-The GitHub Actions workflow builds and deploys `_site/` to GitHub Pages whenever changes reach `main`. The repository `CNAME` currently points to `flycasting.wbmitchell.com`; update it, the DNS record, and the Pages custom-domain setting together when moving to the permanent domain.
+The GitHub Actions workflow builds and deploys `_site/` to GitHub Pages whenever changes reach `main`. The site's address is `castinthegrass.com`. Because the site deploys from a workflow, GitHub ignores the `CNAME` file: the address is set by the custom domain in the repository's Pages settings and the DNS records at the registrar. When changing it, update those together with `CNAME`, `robots.txt`, `sitemap.xml`, `scripts/validate_site.py`, and the page metadata.
