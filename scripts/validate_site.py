@@ -17,7 +17,7 @@ def validate_page(filename):
     for requirement, pattern in (
         ("page title", r"<title>[^<]+</title>"),
         ("description", r'<meta name="description" content="[^"]+"'),
-        ("canonical URL", r'<link rel="canonical" href="https://flycasting\.wbmitchell\.com/'),
+        ("canonical URL", r'<link rel="canonical" href="https://castinthegrass\.com/'),
         ("main landmark", r"<main>.*?</main>"),
     ):
         if not re.search(pattern, content, re.DOTALL):
@@ -82,8 +82,8 @@ def main():
         for node in sitemap.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
     }
     expected_urls = {
-        "https://flycasting.wbmitchell.com/" if filename == "index.html"
-        else f"https://flycasting.wbmitchell.com/{filename}"
+        "https://castinthegrass.com/" if filename == "index.html"
+        else f"https://castinthegrass.com/{filename}"
         for filename in PAGES
     }
     if sitemap_urls != expected_urls:

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://flycasting.wbmitchell.com/sitemap.xml
+Sitemap: https://castinthegrass.com/sitemap.xml
